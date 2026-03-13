@@ -13,31 +13,34 @@ export default function RegisterPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const returnUrl = searchParams.get("returnUrl") || "/";
-  const { register } = useAuth();
+  const { sendPhoneCode, register, registerWithEmail } = useAuth();
 
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [emailPassword, setEmailPassword] = useState("");
   const [codeCountdown, setCodeCountdown] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const sendCode = async () => {
-    if (!/^1\d{10}$/.test(phone)) {
-      setError("请输入正确的手机号");
-      return;
-    }
     setError("");
-    setCodeCountdown(60);
-    const timer = setInterval(() => {
-      setCodeCountdown((c) => {
-        if (c <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return c - 1;
-      });
-    }, 1000);
+    try {
+      await sendPhoneCode(phone);
+      setCodeCountdown(60);
+      const timer = setInterval(() => {
+        setCodeCountdown((c) => {
+          if (c <= 1) {
+            clearInterval(timer);
+            return 0;
+          }
+          return c - 1;
+        });
+      }, 1000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "发送验证码失败");
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -46,6 +49,20 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       await register(phone, code, password);
+      router.push(returnUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "注册失败");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      await registerWithEmail(email, emailPassword);
       router.push(returnUrl);
     } catch (err) {
       setError(err instanceof Error ? err.message : "注册失败");
@@ -125,6 +142,41 @@ export default function RegisterPage() {
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "注册中…" : "注册"}
+            </Button>
+          </form>
+          <div className="my-4 flex items-center gap-2">
+            <span className="flex-1 border-t border-zinc-200 dark:border-white/10" />
+            <span className="text-xs text-zinc-500">或</span>
+            <span className="flex-1 border-t border-zinc-200 dark:border-white/10" />
+          </div>
+          <form onSubmit={handleEmailSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="reg-email" className="text-zinc-600 dark:text-zinc-300">
+                邮箱
+              </Label>
+              <Input
+                id="reg-email"
+                type="email"
+                placeholder="请输入邮箱"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="reg-email-password" className="text-zinc-600 dark:text-zinc-300">
+                设置密码（至少 6 位）
+              </Label>
+              <Input
+                id="reg-email-password"
+                type="password"
+                placeholder="请输入密码"
+                value={emailPassword}
+                onChange={(e) => setEmailPassword(e.target.value)}
+                minLength={6}
+              />
+            </div>
+            <Button type="submit" variant="outline" className="w-full" disabled={loading}>
+              {loading ? "注册中…" : "使用邮箱注册"}
             </Button>
           </form>
           <p className="mt-4 text-center text-sm text-zinc-500 dark:text-zinc-400">

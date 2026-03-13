@@ -15,7 +15,7 @@ export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const returnUrl = searchParams.get("returnUrl") || "/";
-  const { loginWithSms, loginWithPassword, loginWithWechat } = useAuth();
+  const { sendPhoneCode, loginWithSms, loginWithPassword, loginWithWechat } = useAuth();
 
   const [tab, setTab] = useState<Tab>("sms");
   const [phone, setPhone] = useState("");
@@ -28,21 +28,22 @@ export default function LoginPage() {
   const [wechatLoading, setWechatLoading] = useState(false);
 
   const sendCode = async () => {
-    if (!/^1\d{10}$/.test(phone)) {
-      setError("请输入正确的手机号");
-      return;
-    }
     setError("");
-    setCodeCountdown(60);
-    const timer = setInterval(() => {
-      setCodeCountdown((c) => {
-        if (c <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return c - 1;
-      });
-    }, 1000);
+    try {
+      await sendPhoneCode(phone);
+      setCodeCountdown(60);
+      const timer = setInterval(() => {
+        setCodeCountdown((c) => {
+          if (c <= 1) {
+            clearInterval(timer);
+            return 0;
+          }
+          return c - 1;
+        });
+      }, 1000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "发送验证码失败");
+    }
   };
 
   const handleSmsLogin = async (e: React.FormEvent) => {
@@ -180,12 +181,12 @@ export default function LoginPage() {
             <form onSubmit={handlePasswordLogin} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="login-account" className="text-zinc-600 dark:text-zinc-300">
-                  手机号 / 邮箱
+                  邮箱
                 </Label>
                 <Input
                   id="login-account"
-                  type="text"
-                  placeholder="请输入手机号或邮箱"
+                  type="email"
+                  placeholder="请输入邮箱（Supabase 密码登录使用邮箱）"
                   value={account}
                   onChange={(e) => setAccount(e.target.value)}
                 />
