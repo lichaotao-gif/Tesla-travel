@@ -152,7 +152,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setStoredUser(u);
       return;
     }
-    const { error } = await supabase.auth.signInWithOAuth({ provider: "wechat" as "oauth" });
+    // 微信需在 Supabase 配置自定义 OAuth，类型上不在内置 Provider 里
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "wechat" as "google",
+    });
     if (error) throw new Error(error.message || "微信登录暂未配置，请使用邮箱或手机号登录");
   }, [supabase]);
 
