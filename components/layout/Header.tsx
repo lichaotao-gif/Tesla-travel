@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { HeaderAuth } from "@/components/layout/HeaderAuth";
 
 export function Header() {
   return (
@@ -31,6 +34,7 @@ export function Header() {
           >
             攻略广场
           </Link>
+          <HeaderAuth />
           <ThemeToggle />
         </nav>
       </div>

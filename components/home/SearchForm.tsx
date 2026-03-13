@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,9 @@ import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { TripRequest } from "@/lib/types";
 import { useLocalTrips } from "@/hooks/useLocalTrips";
+import { useAuth } from "@/contexts/AuthContext";
+import { LoginPromptModal } from "@/components/auth/LoginPromptModal";
+import { getPendingTripForm, setPendingTripForm, clearPendingTripForm } from "@/lib/auth";
 
 const PREFERENCE_OPTIONS = [
   "自然风光",
@@ -61,16 +64,39 @@ function generateMockTrip(request: TripRequest) {
 
 export function SearchForm() {
   const router = useRouter();
+  const { user } = useAuth();
   const { addTrip } = useLocalTrips();
   const [departure, setDeparture] = useState("");
   const [destination, setDestination] = useState("");
   const [days, setDays] = useState("2");
   const [preferences, setPreferences] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loginPromptOpen, setLoginPromptOpen] = useState(false);
+
+  useEffect(() => {
+    const pending = getPendingTripForm();
+    if (pending && user) {
+      setDeparture(pending.departure);
+      setDestination(pending.destination);
+      setDays(pending.days);
+      setPreferences(pending.preferences);
+      clearPendingTripForm();
+    }
+  }, [user]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!departure.trim() || !destination.trim()) return;
+    if (!user) {
+      setPendingTripForm({
+        departure: departure.trim(),
+        destination: destination.trim(),
+        days: days || "2",
+        preferences: preferences.length ? preferences : ["自然风光", "美食"],
+      });
+      setLoginPromptOpen(true);
+      return;
+    }
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     const request: TripRequest = {
@@ -92,6 +118,8 @@ export function SearchForm() {
   };
 
   return (
+    <>
+      <LoginPromptModal open={loginPromptOpen} onOpenChange={setLoginPromptOpen} />
     <Card className="mx-auto max-w-lg">
       <CardHeader>
         <h2 className="text-xl font-semibold text-zinc-900 dark:text-white">生成我的攻略</h2>
@@ -160,5 +188,6 @@ export function SearchForm() {
         </form>
       </CardContent>
     </Card>
+    </>
   );
 }
