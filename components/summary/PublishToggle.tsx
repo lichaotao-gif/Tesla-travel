@@ -11,10 +11,10 @@ interface PublishToggleProps {
 
 export function PublishToggle({ visibility, onToggle }: PublishToggleProps) {
   return (
-    <Card className="border-white/10 bg-white/5">
+    <Card>
       <CardHeader>
-        <h3 className="text-lg font-semibold text-white">发布设置</h3>
-        <p className="text-sm text-zinc-400">
+        <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">发布设置</h3>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
           选择是否将本行程攻略公开到攻略广场，供其他车主参考
         </p>
       </CardHeader>

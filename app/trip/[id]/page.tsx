@@ -18,7 +18,7 @@ export default function TripPage() {
   if (!trip) {
     return (
       <div className="py-12 text-center">
-        <p className="text-zinc-400">未找到该行程</p>
+        <p className="text-zinc-500 dark:text-zinc-400">未找到该行程</p>
         <Link href="/" className="mt-4 inline-block text-[#cc0000] hover:underline">
           返回首页
         </Link>
@@ -45,8 +45,8 @@ export default function TripPage() {
     <div className="mx-auto max-w-3xl space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">我的行程</h1>
-          <p className="mt-1 text-sm text-zinc-400">
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">我的行程</h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             {trip.request.departure} → {trip.request.destination}
           </p>
         </div>

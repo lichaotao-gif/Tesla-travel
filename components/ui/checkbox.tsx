@@ -11,7 +11,7 @@ const Checkbox = React.forwardRef<
     type="checkbox"
     ref={ref}
     className={cn(
-      "h-5 w-5 rounded border-white/30 bg-white/5 accent-[#cc0000] focus:ring-2 focus:ring-[#cc0000]",
+      "h-5 w-5 rounded border-zinc-300 bg-white accent-[#cc0000] focus:ring-2 focus:ring-[#cc0000] dark:border-white/30 dark:bg-white/5",
       className
     )}
     {...props}

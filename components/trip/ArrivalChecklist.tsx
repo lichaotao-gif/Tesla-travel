@@ -20,17 +20,19 @@ export function ArrivalChecklist({
 }: ArrivalChecklistProps) {
   const sorted = [...spots].sort((a, b) => a.order - b.order);
   return (
-    <Card className="border-white/10 bg-white/5">
+    <Card>
       <CardHeader>
-        <h3 className="text-lg font-semibold text-white">已到达确认 & 真实花销</h3>
-        <p className="text-sm text-zinc-400">到达后勾选并填写实际花费</p>
+        <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">已到达确认 & 真实花销</h3>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">到达后勾选并填写实际花费</p>
       </CardHeader>
       <CardContent className="space-y-4">
         {sorted.map((s) => (
           <div
             key={s.id}
             className={`rounded-xl border p-4 transition-colors ${
-              s.arrivedAt ? "border-[#cc0000]/30 bg-[#cc0000]/5" : "border-white/10 bg-white/5"
+              s.arrivedAt
+                ? "border-[#cc0000]/30 bg-[#cc0000]/5"
+                : "border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-white/5"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -46,9 +48,9 @@ export function ArrivalChecklist({
                   ) : (
                     <Utensils className="h-4 w-4 text-[#cc0000]" />
                   )}
-                  <span className="font-medium text-white">{s.name}</span>
+                  <span className="font-medium text-zinc-900 dark:text-white">{s.name}</span>
                 </div>
-                <p className="mt-1 text-sm text-zinc-400">{s.description}</p>
+                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{s.description}</p>
                 <div className="mt-3 flex items-center gap-2">
                   <Label htmlFor={`cost-${s.id}`} className="text-xs text-zinc-500">
                     实际花销（元）
@@ -64,7 +66,7 @@ export function ArrivalChecklist({
                       const v = e.target.value;
                       onCostChange(s.id, v === "" ? undefined : Number(v));
                     }}
-                    className="h-8 w-24 bg-white/5"
+                    className="h-8 w-24 dark:bg-white/5"
                   />
                 </div>
               </div>

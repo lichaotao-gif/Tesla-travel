@@ -7,15 +7,15 @@ interface DestinationGuideProps {
 
 export function DestinationGuide({ content }: DestinationGuideProps) {
   return (
-    <Card className="border-white/10 bg-white/5">
+    <Card>
       <CardHeader>
-        <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
+        <h3 className="flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-white">
           <BookOpen className="h-5 w-5 text-[#cc0000]" />
           目的地攻略
         </h3>
       </CardHeader>
       <CardContent>
-        <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-300">
+        <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
           {content}
         </p>
       </CardContent>

@@ -92,39 +92,36 @@ export function SearchForm() {
   };
 
   return (
-    <Card className="mx-auto max-w-lg border-white/10 bg-white/5">
+    <Card className="mx-auto max-w-lg">
       <CardHeader>
-        <h2 className="text-xl font-semibold text-white">生成我的攻略</h2>
-        <p className="text-sm text-zinc-400">填写行程信息，系统将生成特斯拉专属攻略</p>
+        <h2 className="text-xl font-semibold text-zinc-900 dark:text-white">生成我的攻略</h2>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">填写行程信息，系统将生成特斯拉专属攻略</p>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
-            <Label htmlFor="departure" className="text-zinc-300">出发地</Label>
+            <Label htmlFor="departure" className="text-zinc-600 dark:text-zinc-300">出发地</Label>
             <Input
               id="departure"
               placeholder="如：上海"
               value={departure}
               onChange={(e) => setDeparture(e.target.value)}
-              className="bg-white/5"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="destination" className="text-zinc-300">目的地</Label>
+            <Label htmlFor="destination" className="text-zinc-600 dark:text-zinc-300">目的地</Label>
             <Input
               id="destination"
               placeholder="如：杭州"
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
-              className="bg-white/5"
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-zinc-300">出行天数</Label>
+            <Label className="text-zinc-600 dark:text-zinc-300">出行天数</Label>
             <Select
               value={days}
               onChange={(e) => setDays(e.target.value)}
-              className="bg-white/5"
             >
               {[1, 2, 3, 4, 5, 7].map((d) => (
                 <option key={d} value={String(d)}>
@@ -134,7 +131,7 @@ export function SearchForm() {
             </Select>
           </div>
           <div className="space-y-2">
-            <Label className="text-zinc-300">旅行偏好（可多选）</Label>
+            <Label className="text-zinc-600 dark:text-zinc-300">旅行偏好（可多选）</Label>
             <div className="flex flex-wrap gap-2">
               {PREFERENCE_OPTIONS.map((p) => (
                 <button
@@ -144,7 +141,7 @@ export function SearchForm() {
                   className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                     preferences.includes(p)
                       ? "border-[#cc0000] bg-[#cc0000]/20 text-[#cc0000]"
-                      : "border-white/20 bg-white/5 text-zinc-400 hover:bg-white/10"
+                      : "border-zinc-300 bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:border-white/20 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10"
                   }`}
                 >
                   {p}

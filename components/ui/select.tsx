@@ -10,7 +10,7 @@ const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#cc0000] focus:ring-offset-2 [&>option]:bg-[#171a21]",
+      "flex h-10 w-full items-center justify-between rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#cc0000] focus:ring-offset-2 dark:border-white/20 dark:bg-white/5 dark:text-white [&>option]:bg-zinc-50 [&>option]:text-zinc-900 dark:[&>option]:bg-[#171a21] dark:[&>option]:text-white",
       className
     )}
     {...props}

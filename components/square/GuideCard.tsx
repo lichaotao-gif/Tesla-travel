@@ -11,10 +11,10 @@ interface GuideCardProps {
 export function GuideCard({ guide }: GuideCardProps) {
   return (
     <Link href={`/guide/${guide.id}`}>
-      <Card className="border-white/10 bg-white/5 transition-colors hover:border-[#cc0000]/30 hover:bg-white/10">
+      <Card className="transition-colors hover:border-[#cc0000]/30 dark:hover:bg-white/10">
         <CardHeader className="pb-2">
-          <h3 className="text-lg font-semibold text-white">{guide.title}</h3>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-400">
+          <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">{guide.title}</h3>
+          <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
             <span className="flex items-center gap-1">
               <MapPin className="h-4 w-4" />
               {guide.departure} → {guide.destination}
